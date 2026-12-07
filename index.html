@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chime Codec</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div><p>REEL ROOM</p><h1>Chime Codec</h1></div><label>Open reel archive<input id="open" type="file" accept=".json,.png,application/json,image/png"></label></header>
+<main>
+<section><div class="bar"><h2>Original reel</h2><div id="reels"></div></div><p id="identity"></p><div class="bar left"><button id="hear">Read next note</button><button id="anchor">Lock real A · 00</button><button id="play">Play recorded notes</button><button id="original-wave">Original note WAV</button></div><p id="heard" class="track"></p><canvas id="hist" width="300" height="105" aria-label="Original note frequency"></canvas><button id="old">Old count PNG</button></section>
+<section><div class="bar"><h2>Coding plate</h2><output id="metrics"></output></div><fieldset id="lengths"><legend>Physical code lengths</legend></fieldset><div class="bar left"><button id="install">Install real plate</button><button id="send">Send next note</button><button id="seal">Seal completed transmission</button></div><div class="table-scroll"><table><thead><tr><th>Note</th><th>Length</th><th>Installed word</th></tr></thead><tbody id="codes"></tbody></table></div><p id="sent" class="track"></p><div class="bar left"><button id="bit-wave">Download transmitted WAV</button><button id="source-csv">Download source CSV</button><button id="save">Download actual archive</button></div></section>
+<section><div class="bar"><h2>Decoding room</h2><output id="decision"></output></div><div id="desks" class="bar left"></div><p id="reading"></p><p id="local-notes" class="track"></p><div class="bar left"><button id="probe">Read next physical window</button><button id="local">Download actual receiver CSV</button></div></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main><script type="module" src="src/app.mjs"></script></body></html>
