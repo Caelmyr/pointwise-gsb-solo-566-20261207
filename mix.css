@@ -1,0 +1,25 @@
+/* Mixing room: native browser layout, usable down to a 390 px page. */
+nav{display:flex;align-items:center}
+.navlink{display:inline-block;padding:.4rem .7rem;border:1px solid #a6869f;border-radius:.3rem;background:#f3e6ee;color:var(--ink);text-decoration:none;font-size:.85rem;white-space:nowrap}
+.navlink:active{background:var(--moss)}
+.hint{font-size:.85rem;color:#6b5a68;margin:.35rem 0 .6rem}
+.wrap{gap:.55rem}
+.wrap label{display:inline-flex;flex-direction:column;gap:.15rem;font-size:.8rem}
+input.wide{min-width:11rem}
+.pre{white-space:pre-wrap;background:#fbf4e8;border:1px solid var(--sand);border-radius:.35rem;padding:.55rem .65rem;font-size:.8rem;letter-spacing:.02em}
+.verdict{font-weight:750}
+section h2{margin-bottom:.2rem}
+code{background:#efe3d2;padding:.05rem .3rem;border-radius:.25rem}
+button:disabled + label,label:has(input:disabled){opacity:.55}
+@media(max-width:470px){
+  header{align-items:start;gap:.6rem}
+  header h1{font-size:1.9rem}
+  .bar.left.wrap{flex-direction:column;align-items:stretch}
+  .bar.left.wrap label,.bar.left.wrap button,.bar.left.wrap select{width:100%}
+  .bar.left.wrap input{width:100%}
+  fieldset{flex-direction:column;align-items:stretch}
+  fieldset label{justify-content:space-between}
+  main,header{padding:.8rem .6rem}
+  section{padding:.65rem}
+  .pre{font-size:.72rem}
+}

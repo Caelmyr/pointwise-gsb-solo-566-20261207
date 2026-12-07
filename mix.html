@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chime Codec · Mixing room</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mix.css">
+</head>
+<body>
+<header>
+  <div><p>MIXING ROOM</p><h1>Chime Codec</h1></div>
+  <nav class="bar"><a class="navlink" href="index.html">← Original reel room</a></nav>
+</header>
+<main>
+  <!-- 1. Source bench -------------------------------------------------- -->
+  <section>
+    <div class="bar"><h2>1 · Source bench — original page WAVs</h2></div>
+    <p class="hint">On the original reel room read the first eight Brass notes, download <code>Original note WAV</code>, then do the same for Nickel. Import both here (mono PCM16, 8000 Hz, 160 samples/bell).</p>
+    <div class="bar left wrap">
+      <label>Brass WAV<input id="import-brass" type="file" accept=".wav,audio/wav"></label>
+      <label>Nickel WAV<input id="import-nickel" type="file" accept=".wav,audio/wav"></label>
+      <button id="build-first-mix">Build bell-0 mix (+ verify subtraction)</button>
+      <button id="play-first-mix" disabled>Play bell-0 mix</button>
+      <button id="download-first-mix" disabled>Download bell-0 mix WAV</button>
+    </div>
+    <p id="first-mix-info" class="track"></p>
+  </section>
+
+  <!-- 2. Candidates + sending desk ------------------------------------ -->
+  <section>
+    <div class="bar"><h2>2 · Candidate bench &amp; sending desk</h2></div>
+    <p class="hint">Each side holds at most four named full-waveform versions (1–8 whole bells). Reorderings move whole 160-sample bells; signs are never collapsed to a first sample or a note-name table.</p>
+    <div class="bar left wrap">
+      <button id="load-prescribed">Load prescribed Brass/Nickel eight-bell candidates</button>
+      <label>Add left WAV<input id="add-left-wav" type="file" accept=".wav,audio/wav"></label>
+      <label>Add right WAV<input id="add-right-wav" type="file" accept=".wav,audio/wav"></label>
+    </div>
+    <pre id="candidate-list" class="track pre"></pre>
+    <div class="bar left wrap">
+      <label>Left version <select id="select-left"></select></label>
+      <label>Right version <select id="select-right"></select></label>
+      <button id="mix-desk">Render mono master mix</button>
+      <button id="play-master" disabled>Play master</button>
+      <button id="download-master" disabled>Download master WAV</button>
+    </div>
+    <p id="master-info" class="track"></p>
+    <div class="bar left wrap">
+      <button id="download-package" disabled>Download receiver package (no names / no private tracks)</button>
+      <button id="save-desk" disabled>Save desk archive</button>
+      <label>Open desk archive<input id="open-desk" type="file" accept=".json,application/json"></label>
+    </div>
+  </section>
+
+  <!-- 3. Listening window desk ---------------------------------------- -->
+  <section>
+    <div class="bar"><h2>3 · Listening window desk — joint candidates &amp; real windows</h2></div>
+    <label>Open receiver package<input id="open-package-file" type="file" accept=".json,application/json"></label>
+    <p id="joint-info" class="track pre"></p>
+    <fieldset>
+      <legend>Current caps</legend>
+      <label>Max new windows <input id="cap-windows" type="number" min="1" max="8" value="8"></label>
+      <label>Max newly exposed bells <input id="cap-bells" type="number" min="1" max="8" value="8"></label>
+      <button id="apply-caps">Apply caps &amp; re-judge</button>
+    </fieldset>
+    <pre id="plan-info" class="track pre"></pre>
+    <div class="bar left wrap">
+      <button id="lock-plan" disabled>Pre-arrange &amp; lock adopted plan</button>
+      <label>Open one contiguous window (bell positions, comma list)<input id="window-positions" class="wide" value="2"></label>
+      <button id="open-window" disabled>Really open window against left track</button>
+      <button id="save-session" disabled>Save window session</button>
+      <label>Resume saved session<input id="open-session-file" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="window-info" class="track pre"></p>
+  </section>
+
+  <!-- 4. Independent monitor ------------------------------------------ -->
+  <section>
+    <div class="bar"><h2>4 · Independent monitor desk</h2></div>
+    <p class="hint">Reads the package and real arrivals itself; compares an imported witness WAV sample-by-sample against every still-compatible target track. Page labels and summaries are never treated as samples.</p>
+    <div class="bar left wrap">
+      <button id="monitor-mount" disabled>Mount monitor on current package</button>
+      <label>Side to verify
+        <select id="monitor-side"><option value="left">left</option><option value="right">right</option></select>
+      </label>
+      <label>Witness WAV<input id="monitor-witness" type="file" accept=".wav,audio/wav"></label>
+    </div>
+    <div class="bar left wrap">
+      <label>Stage real arrival, side
+        <select id="arrival-side"><option value="left">left</option><option value="right">right</option></select>
+      </label>
+      <label>start bell <input id="arrival-start" type="number" min="0" max="7" value="2" style="width:5rem"></label>
+      <label>fragment WAV<input id="monitor-arrival" type="file" accept=".wav,audio/wav"></label>
+    </div>
+    <pre id="monitor-info" class="track pre"></pre>
+    <p id="monitor-verdict" class="track verdict"></p>
+    <div class="bar left wrap">
+      <button id="download-signed" disabled>Download signed track WAV</button>
+      <button id="save-monitor-record" disabled>Save monitor record</button>
+    </div>
+  </section>
+
+  <p id="mix-status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="src/mix/ui.mjs"></script>
+</body>
+</html>

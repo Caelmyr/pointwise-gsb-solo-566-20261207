@@ -1,0 +1,10 @@
+{
+  "name": "chime-codec",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chime Codec reel room, mixing room, listening-window desk and independent monitor (native browser only).",
+  "scripts": {
+    "test": "node --test --test-reporter=tap"
+  },
+  "engines": {"node": ">=18"}
+}
